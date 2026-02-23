@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Przemysłowy - Mitsubishi FX5U</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Overlay dla mobile menu -->
+    <div class="menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Przycisk menu mobile -->
+    <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu boczne -->
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>FX5U</h2>
+        </div>
+        <ul class="menu">
+            <li class="menu-item active">
+                <a href="#dashboard">Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <a href="#" onclick="toggleSubmenu(event)">Monitorowanie</a>
+                <ul class="submenu">
+                    <li><a href="#temperatures">Temperatury</a></li>
+                    <li><a href="#pressures">Ciśnienia</a></li>
+                    <li><a href="#flows">Przepływy</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="devices.html">Urządzenia</a>
+            </li>
+            <li class="menu-item">
+                <a href="alarms.html">Alarmy</a>
+            </li>
+            <li class="menu-item">
+                <a href="#settings">Ustawienia</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Główna zawartość -->
+    <main class="main-content">
+        <!-- Nagłówek z kontrolkami -->
+        <header class="header">
+            <h1>Dashboard Przemysłowy</h1>
+            <div class="controls">
+                <button class="btn btn-start" onclick="startMachine()">START</button>
+                <button class="btn btn-stop" onclick="stopMachine()">STOP</button>
+                <button class="btn btn-reset" onclick="resetMachine()">RESET</button>
+            </div>
+        </header>
+
+        <!-- Alert alarmów -->
+        <div class="alarm-alert" onclick="window.location.href='alarms.html'">
+            <div class="alarm-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 20h20L12 2z" fill="#ff3838"/>
+                    <text x="12" y="16" text-anchor="middle" fill="white" font-size="10" font-weight="bold">!</text>
+                </svg>
+            </div>
+            <div class="alarm-text">
+                <strong>Aktywne alarmy</strong>
+                <span id="alarm-count">3 alarmy wymagają uwagi</span>
+            </div>
+        </div>
+
+        <!-- Sekcja z wykresami -->
+        <section class="charts-section">
+            <h2>Wykresy procesowe</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Temperatura wody wejściowej</h3>
+                    <canvas id="tempChart1"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Temperatura wody wyjściowej</h3>
+                    <canvas id="tempChart2"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Ciśnienie systemu</h3>
+                    <canvas id="pressureChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Przepływ</h3>
+                    <canvas id="flowChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

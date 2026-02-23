@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urządzenia - Dashboard Przemysłowy</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Overlay dla mobile menu -->
+    <div class="menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Przycisk menu mobile -->
+    <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu boczne -->
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>FX5U</h2>
+        </div>
+        <ul class="menu">
+            <li class="menu-item">
+                <a href="index.html">Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <a href="#" onclick="toggleSubmenu(event)">Monitorowanie</a>
+                <ul class="submenu">
+                    <li><a href="#temperatures">Temperatury</a></li>
+                    <li><a href="#pressures">Ciśnienia</a></li>
+                    <li><a href="#flows">Przepływy</a></li>
+                </ul>
+            </li>
+            <li class="menu-item active">
+                <a href="devices.html">Urządzenia</a>
+            </li>
+            <li class="menu-item">
+                <a href="alarms.html">Alarmy</a>
+            </li>
+            <li class="menu-item">
+                <a href="#settings">Ustawienia</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Główna zawartość -->
+    <main class="main-content">
+        <!-- Nagłówek -->
+        <header class="header">
+            <h1>Status urządzeń</h1>
+            <div class="controls">
+                <button class="btn btn-start" onclick="startMachine()">START</button>
+                <button class="btn btn-stop" onclick="stopMachine()">STOP</button>
+                <button class="btn btn-reset" onclick="resetMachine()">RESET</button>
+            </div>
+        </header>
+
+        <!-- Sekcja ze stanami urządzeń -->
+        <section class="devices-section">
+            <h2>Wszystkie urządzenia</h2>
+            <div class="devices-grid">
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Zawór wody 1</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">OTWARTY</div>
+                    <div class="device-info">Pozycja: 78%</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Zawór wody 2</span>
+                        <span class="status-indicator status-off"></span>
+                    </div>
+                    <div class="device-value">ZAMKNIĘTY</div>
+                    <div class="device-info">Pozycja: 0%</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Zawór wody 3</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">OTWARTY</div>
+                    <div class="device-info">Pozycja: 45%</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Pompa główna</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">DZIAŁA</div>
+                    <div class="device-info">1450 RPM</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Pompa rezerwowa</span>
+                        <span class="status-indicator status-off"></span>
+                    </div>
+                    <div class="device-value">GOTOWA</div>
+                    <div class="device-info">0 RPM</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Silnik M1</span>
+                        <span class="status-indicator status-warning"></span>
+                    </div>
+                    <div class="device-value">OSTRZEŻENIE</div>
+                    <div class="device-info">Temp: 85°C</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Silnik M2</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">DZIAŁA</div>
+                    <div class="device-info">Temp: 62°C</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Wentylator</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">DZIAŁA</div>
+                    <div class="device-info">850 RPM</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Czujnik ciśn.</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">OK</div>
+                    <div class="device-info">3.2 bar</div>
+                </div>
+
+                <div class="device-card">
+                    <div class="device-header">
+                        <span class="device-name">Przepływomierz</span>
+                        <span class="status-indicator status-on"></span>
+                    </div>
+                    <div class="device-value">AKTYWNY</div>
+                    <div class="device-info">175 l/min</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

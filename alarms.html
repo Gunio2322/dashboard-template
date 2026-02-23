@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarmy - Dashboard Przemysłowy</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+    <style>
+        .alarms-container {
+            max-width: 100%;
+        }
+
+        .alarms-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-card.critical .stat-value {
+            color: var(--red-alert);
+        }
+
+        .stat-card.warning .stat-value {
+            color: var(--yellow-warning);
+        }
+
+        .stat-card.info .stat-value {
+            color: var(--accent-green);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alarms-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .alarms-controls h2 {
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        .clear-all-btn {
+            padding: 10px 20px;
+            background-color: var(--red-alert);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .clear-all-btn:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .alarms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .alarm-item {
+            background-color: var(--bg-card);
+            border-left: 4px solid;
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .alarm-item:hover {
+            background-color: var(--bg-card-hover);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .alarm-item.critical {
+            border-left-color: var(--red-alert);
+        }
+
+        .alarm-item.warning {
+            border-left-color: var(--yellow-warning);
+        }
+
+        .alarm-item.info {
+            border-left-color: var(--accent-green);
+        }
+
+        .alarm-content {
+            flex: 1;
+        }
+
+        .alarm-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .alarm-details {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .alarm-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alarm-badge.critical {
+            background-color: rgba(255, 56, 56, 0.2);
+            color: var(--red-alert);
+        }
+
+        .alarm-badge.warning {
+            background-color: rgba(255, 170, 0, 0.2);
+            color: var(--yellow-warning);
+        }
+
+        .alarm-badge.info {
+            background-color: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+        }
+
+        .alarm-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .acknowledge-btn {
+            padding: 8px 16px;
+            background-color: transparent;
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .acknowledge-btn:hover {
+            background-color: var(--accent-green);
+            color: var(--bg-dark);
+        }
+
+        .delete-btn {
+            padding: 8px 16px;
+            background-color: transparent;
+            color: var(--red-alert);
+            border: 1px solid var(--red-alert);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background-color: var(--red-alert);
+            color: white;
+        }
+
+        .no-alarms {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-alarms svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay dla mobile menu -->
+    <div class="menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Przycisk menu mobile -->
+    <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu boczne -->
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>FX5U</h2>
+        </div>
+        <ul class="menu">
+            <li class="menu-item">
+                <a href="index.html">Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <a href="#" onclick="toggleSubmenu(event)">Monitorowanie</a>
+                <ul class="submenu">
+                    <li><a href="#temperatures">Temperatury</a></li>
+                    <li><a href="#pressures">Ciśnienia</a></li>
+                    <li><a href="#flows">Przepływy</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="devices.html">Urządzenia</a>
+            </li>
+            <li class="menu-item active">
+                <a href="alarms.html">Alarmy</a>
+            </li>
+            <li class="menu-item">
+                <a href="#settings">Ustawienia</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Główna zawartość -->
+    <main class="main-content">
+        <div class="alarms-container">
+            <!-- Nagłówek -->
+            <header class="header">
+                <h1>Alarmy systemu</h1>
+            </header>
+
+            <div class="alarms-stats">
+                <div class="stat-card critical">
+                    <div class="stat-value" id="critical-count">2</div>
+                    <div class="stat-label">Alarmy krytyczne</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-value" id="warning-count">1</div>
+                    <div class="stat-label">Ostrzeżenia</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-value" id="info-count">0</div>
+                    <div class="stat-label">Informacje</div>
+                </div>
+            </div>
+
+            <div class="alarms-controls">
+                <h2>Aktywne alarmy</h2>
+                <button class="clear-all-btn" onclick="clearAllAlarms()">Wyczyść wszystkie</button>
+            </div>
+
+            <div class="alarms-list" id="alarms-list">
+                <div class="alarm-item critical" data-id="1">
+                    <div class="alarm-content">
+                        <div class="alarm-title">
+                            <span class="alarm-badge critical">Krytyczny</span>
+                            Przekroczenie temperatury silnika M1
+                        </div>
+                        <div class="alarm-details">
+                            <span>🕐 23.02.2026 14:32:15</span>
+                            <span>📍 Linia produkcyjna A</span>
+                            <span>🌡️ Wartość: 92°C (Max: 85°C)</span>
+                        </div>
+                    </div>
+                    <div class="alarm-actions">
+                        <button class="acknowledge-btn" onclick="acknowledgeAlarm(1)">Potwierdź</button>
+                        <button class="delete-btn" onclick="deleteAlarm(1)">Usuń</button>
+                    </div>
+                </div>
+
+                <div class="alarm-item critical" data-id="2">
+                    <div class="alarm-content">
+                        <div class="alarm-title">
+                            <span class="alarm-badge critical">Krytyczny</span>
+                            Spadek ciśnienia poniżej bezpiecznego poziomu
+                        </div>
+                        <div class="alarm-details">
+                            <span>🕐 23.02.2026 14:28:42</span>
+                            <span>📍 System hydrauliczny</span>
+                            <span>📊 Wartość: 1.8 bar (Min: 2.0 bar)</span>
+                        </div>
+                    </div>
+                    <div class="alarm-actions">
+                        <button class="acknowledge-btn" onclick="acknowledgeAlarm(2)">Potwierdź</button>
+                        <button class="delete-btn" onclick="deleteAlarm(2)">Usuń</button>
+                    </div>
+                </div>
+
+                <div class="alarm-item warning" data-id="3">
+                    <div class="alarm-content">
+                        <div class="alarm-title">
+                            <span class="alarm-badge warning">Ostrzeżenie</span>
+                            Nieprawidłowa pozycja zaworu wody 1
+                        </div>
+                        <div class="alarm-details">
+                            <span>🕐 23.02.2026 14:15:20</span>
+                            <span>📍 System chłodzenia</span>
+                            <span>⚙️ Pozycja: 82% (Oczekiwana: 100%)</span>
+                        </div>
+                    </div>
+                    <div class="alarm-actions">
+                        <button class="acknowledge-btn" onclick="acknowledgeAlarm(3)">Potwierdź</button>
+                        <button class="delete-btn" onclick="deleteAlarm(3)">Usuń</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function acknowledgeAlarm(id) {
+            console.log('Potwierdzono alarm:', id);
+            const alarmItem = document.querySelector(`.alarm-item[data-id="${id}"]`);
+            if (alarmItem) {
+                alarmItem.style.opacity = '0.5';
+                const btn = alarmItem.querySelector('.acknowledge-btn');
+                btn.textContent = '✓ Potwierdzono';
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+            }
+            // Tu będzie komunikacja z PLC do potwierdzenia alarmu
+        }
+
+        function deleteAlarm(id) {
+            if (confirm('Czy na pewno chcesz usunąć ten alarm?')) {
+                console.log('Usunięto alarm:', id);
+                const alarmItem = document.querySelector(`.alarm-item[data-id="${id}"]`);
+                if (alarmItem) {
+                    alarmItem.style.transform = 'translateX(100%)';
+                    alarmItem.style.opacity = '0';
+                    setTimeout(() => {
+                        alarmItem.remove();
+                        updateStats();
+                        checkIfEmpty();
+                    }, 300);
+                }
+                // Tu będzie komunikacja z PLC do usunięcia alarmu
+            }
+        }
+
+        function clearAllAlarms() {
+            if (confirm('Czy na pewno chcesz wyczyścić wszystkie alarmy?')) {
+                console.log('Wyczyszczono wszystkie alarmy');
+                const alarmsList = document.getElementById('alarms-list');
+                const alarms = alarmsList.querySelectorAll('.alarm-item');
+                
+                alarms.forEach((alarm, index) => {
+                    setTimeout(() => {
+                        alarm.style.transform = 'translateX(100%)';
+                        alarm.style.opacity = '0';
+                    }, index * 100);
+                });
+
+                setTimeout(() => {
+                    alarmsList.innerHTML = `
+                        <div class="no-alarms">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            <h3>Brak aktywnych alarmów</h3>
+                            <p>Wszystkie alarmy zostały wyczyszczone</p>
+                        </div>
+                    `;
+                    updateStats();
+                }, alarms.length * 100 + 300);
+                // Tu będzie komunikacja z PLC do wyczyszczenia alarmów
+            }
+        }
+
+        function updateStats() {
+            const alarms = document.querySelectorAll('.alarm-item');
+            let critical = 0, warning = 0, info = 0;
+
+            alarms.forEach(alarm => {
+                if (alarm.classList.contains('critical')) critical++;
+                else if (alarm.classList.contains('warning')) warning++;
+                else if (alarm.classList.contains('info')) info++;
+            });
+
+            document.getElementById('critical-count').textContent = critical;
+            document.getElementById('warning-count').textContent = warning;
+            document.getElementById('info-count').textContent = info;
+        }
+
+        function checkIfEmpty() {
+            const alarmsList = document.getElementById('alarms-list');
+            if (alarmsList.querySelectorAll('.alarm-item').length === 0) {
+                alarmsList.innerHTML = `
+                    <div class="no-alarms">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <h3>Brak aktywnych alarmów</h3>
+                        <p>System działa prawidłowo</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
